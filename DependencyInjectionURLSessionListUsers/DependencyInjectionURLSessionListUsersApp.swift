@@ -6,12 +6,19 @@
 //
 
 import SwiftUI
-
+//This is your DI container.
 @main
 struct DependencyInjectionURLSessionListUsersApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            //Create a service
+            let service = UserServiceImpl()
+            
+            //Inject into ViewModel
+            let viewModel = UserViewModel(userService: service)
+            
+            //Inject into View
+            ContentView(viewModel: viewModel)
         }
     }
 }
